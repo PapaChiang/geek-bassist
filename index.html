@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>三和絃理論與應用 — 互動講義</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f7f6f2;color:#1a1a18;min-height:100vh;padding:2rem 1rem}
+.wrap{max-width:700px;margin:0 auto}
+.page-title{font-size:24px;font-weight:500;margin-bottom:4px}
+.page-sub{font-size:14px;color:#888780;margin-bottom:2rem}
+.tabs{display:flex;gap:0;border-bottom:1.5px solid #D3D1C7;margin-bottom:1.5rem}
+.tab{padding:10px 20px;font-size:14px;color:#888780;cursor:pointer;border:none;background:none;border-bottom:2.5px solid transparent;margin-bottom:-1.5px;transition:all 0.15s;font-family:inherit;-webkit-appearance:none;appearance:none}
+.tab.active{color:#1a1a18;border-bottom-color:#1a1a18;font-weight:500}
+.tab:hover{color:#1a1a18}
+.section{display:none}.section.active{display:block}
+.card{background:#fff;border:1px solid #e2e0d8;border-radius:12px;padding:1.25rem;margin-bottom:1rem}
+.h3{font-size:15px;font-weight:500;margin-bottom:0.75rem;color:#1a1a18}
+.muted{font-size:13px;color:#888780;line-height:1.7}
+.badge{display:inline-block;font-size:12px;padding:3px 10px;border-radius:6px;margin-right:6px}
+.badge-teal{background:#E1F5EE;color:#085041}
+.badge-purple{background:#EEEDFE;color:#3C3489}
+.badge-amber{background:#FAEEDA;color:#633806}
+.badge-coral{background:#FAECE7;color:#712B13}
+.chord-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:1rem}
+.chord-box{background:#f7f6f2;border:1px solid #e2e0d8;border-radius:8px;padding:0.75rem;text-align:center}
+.chord-name{font-size:18px;font-weight:500;margin-bottom:4px}
+.chord-sub{font-size:11px;color:#888780}
+.interval-row{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:14px}
+.semitone-box{background:#EEEDFE;color:#3C3489;border-radius:4px;padding:2px 10px;font-size:13px;font-weight:500;min-width:34px;text-align:center}
+.formula-row{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:1rem 0}
+.degree-box{text-align:center;padding:10px 4px;border-radius:8px;font-size:12px;font-weight:500}
+.deg-major{background:#E1F5EE;color:#085041}
+.deg-minor{background:#EEEDFE;color:#3C3489}
+.deg-dim{background:#FAECE7;color:#712B13}
+.tip-box{border-left:3px solid #7F77DD;padding:0.75rem 1rem;background:#EEEDFE;border-radius:0 8px 8px 0;font-size:14px;color:#3C3489;margin-top:1rem;line-height:1.7}
+.key-selector{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1rem}
+.key-btn{padding:7px 16px;font-size:13px;background:#fff;border:1px solid #D3D1C7;border-radius:8px;cursor:pointer;color:#888780;font-family:inherit;transition:all 0.15s}
+.key-btn.active{background:#EEEDFE;border-color:#7F77DD;color:#3C3489;font-weight:500}
+.key-btn:hover{border-color:#888780;color:#1a1a18}
+.scale-row{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:1rem 0}
+.note-chip{padding:10px 4px;border-radius:8px;font-size:14px;font-weight:500;text-align:center}
+.q-prompt{font-size:15px;font-weight:500;margin-bottom:1rem;padding:1rem;background:#f7f6f2;border-radius:8px;line-height:1.7;border:1px solid #e2e0d8}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:1rem}
+.opt-btn{padding:11px 16px;font-size:14px;background:#fff;border:1px solid #D3D1C7;border-radius:8px;cursor:pointer;text-align:center;color:#1a1a18;transition:all 0.15s;font-family:inherit}
+.opt-btn:hover:not(:disabled){background:#f7f6f2;border-color:#888780}
+.opt-btn.correct{background:#E1F5EE;border-color:#1D9E75;color:#085041;font-weight:500}
+.opt-btn.wrong{background:#FCEBEB;border-color:#E24B4A;color:#A32D2D}
+.result-msg{font-size:14px;padding:10px 14px;border-radius:8px;margin-bottom:1rem;display:none;line-height:1.6}
+.result-msg.show{display:block}
+.result-msg.ok{background:#E1F5EE;color:#085041;border:1px solid #9FE1CB}
+.result-msg.no{background:#FCEBEB;color:#A32D2D;border:1px solid #F7C1C1}
+.nav-btn{padding:8px 18px;font-size:13px;background:#fff;border:1px solid #D3D1C7;border-radius:8px;cursor:pointer;color:#1a1a18;font-family:inherit;transition:all 0.15s}
+.nav-btn:hover{background:#f7f6f2;border-color:#888780}
+.score-bar{display:flex;align-items:center;gap:12px;font-size:13px;color:#888780;margin-bottom:1.5rem}
+.score-num{font-size:16px;font-weight:500;color:#1a1a18}
+table{width:100%;border-collapse:collapse}
+td{padding:8px;font-size:14px}
+tr{border-bottom:1px solid #e2e0d8}
+tr:last-child{border-bottom:none}
+ul,ol{padding-left:1.25rem}
+li{font-size:14px;line-height:2.2;color:#1a1a18}
+@media(max-width:480px){
+  .chord-grid{grid-template-columns:repeat(2,1fr)}
+  .formula-row{gap:2px}
+  .degree-box{font-size:11px;padding:8px 2px}
+  .options{grid-template-columns:1fr}
+  body{padding:1rem 0.75rem}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="page-title">三和絃理論與應用</p>
+<p class="page-sub">課堂講義 · 4 個單元 · 含互動練習</p>
+
+<div class="tabs">
+  <button class="tab active" type="button" onclick="showTab('theory',this)">理論基礎</button>
+  <button class="tab" type="button" onclick="showTab('keys',this)">各調推導</button>
+  <button class="tab" type="button" onclick="showTab('songs',this)">歌曲分析</button>
+  <button class="tab" type="button" onclick="showTab('quiz',this)">隨堂測驗</button>
+</div>
+
+<!-- 理論基礎 -->
+<div id="theory" class="section active">
+  <div class="card">
+    <p class="h3">三和絃的組成</p>
+    <p class="muted" style="margin-bottom:1rem">三和絃由三個音組成：<strong style="font-weight:500;color:#1a1a18">根音（1度）、三度、五度</strong>。各音之間的半音數決定和絃的性質。</p>
+    <div class="interval-row"><span class="semitone-box">4</span><span style="color:#888780">半音</span><span class="semitone-box">3</span><span>→ 大三和絃 (Major)</span><span class="badge badge-teal">C, G, D...</span></div>
+    <div class="interval-row"><span class="semitone-box">3</span><span style="color:#888780">半音</span><span class="semitone-box">4</span><span>→ 小三和絃 (Minor)</span><span class="badge badge-purple">Dm, Em, Am...</span></div>
+    <div class="interval-row"><span class="semitone-box">3</span><span style="color:#888780">半音</span><span class="semitone-box">3</span><span>→ 減三和絃 (Diminished)</span><span class="badge badge-coral">Bdim...</span></div>
+    <div class="tip-box">💡 記憶口訣：大 = 4+3，小 = 3+4，減 = 3+3</div>
+  </div>
+
+  <div class="card">
+    <p class="h3">和絃標記方式</p>
+    <div class="chord-grid">
+      <div class="chord-box"><div class="chord-name" style="color:#085041">C</div><div class="chord-sub">大和絃（不加任何符號）</div></div>
+      <div class="chord-box"><div class="chord-name" style="color:#3C3489">Cm</div><div class="chord-sub">小和絃（加 m）</div></div>
+      <div class="chord-box"><div class="chord-name" style="color:#712B13">Cdim</div><div class="chord-sub">減和絃（加 dim）</div></div>
+      <div class="chord-box"><div class="chord-name" style="color:#633806">C7</div><div class="chord-sub">屬七和絃</div></div>
+      <div class="chord-box"><div class="chord-name" style="color:#3C3489">Cm7</div><div class="chord-sub">小七和絃</div></div>
+      <div class="chord-box"><div class="chord-name" style="color:#085041">Cmaj7</div><div class="chord-sub">大七和絃</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="h3">順階和弦公式（各調通用）</p>
+    <p class="muted" style="margin-bottom:0.75rem">在任何大調中，各級和絃的性質固定如下：</p>
+    <div class="formula-row">
+      <div class="degree-box deg-major">I<br><small>大</small></div>
+      <div class="degree-box deg-minor">II<br><small>小</small></div>
+      <div class="degree-box deg-minor">III<br><small>小</small></div>
+      <div class="degree-box deg-major">IV<br><small>大</small></div>
+      <div class="degree-box deg-major">V<br><small>大</small></div>
+      <div class="degree-box deg-minor">VI<br><small>小</small></div>
+      <div class="degree-box deg-dim">VII<br><small>減</small></div>
+    </div>
+    <p class="muted">口訣：<strong style="font-weight:500;color:#1a1a18">一大 · 二三小 · 四五大 · 六小 · 七減</strong></p>
+    <div class="tip-box">⚠️ 這個公式在所有大調中都成立，是推導各調和絃最快的方式！</div>
+  </div>
+
+  <div class="card">
+    <p class="h3">彈奏技巧重點</p>
+    <ul>
+      <li>理解根音、三度、五度的音位，不要只靠「格子」記憶</li>
+      <li>減和絃需特別注意降三度、降五度的位置</li>
+      <li>不同調弦時，要靠音名推算位置，不能靠視覺記憶</li>
+      <li>練習時用腦思考，比單純背指法更有效</li>
+    </ul>
+  </div>
+
+  <div class="card" style="background:#FAEEDA;border-color:#FAC775">
+    <p class="h3" style="color:#633806">📋 回家作業</p>
+    <ul style="margin-top:0.5rem">
+      <li style="color:#633806">回家練習「順階和弦」，下次課堂檢查</li>
+      <li style="color:#633806">將和絃公式（一大·二三小·四五大·六小·七減）背熟，下次測驗</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 各調推導 -->
+<div id="keys" class="section">
+  <p class="muted" style="margin-bottom:1rem">選擇調性，查看各級和絃推導結果</p>
+  <div class="key-selector" id="keyBtns"></div>
+  <div class="card" id="keyDisplay"></div>
+</div>
+
+<!-- 歌曲分析 -->
+<div id="songs" class="section">
+  <div class="card">
+    <p class="h3">歌曲調性分析方法</p>
+    <ol>
+      <li>列出歌曲中出現的所有和絃</li>
+      <li>假設一個調性，套用順階和弦公式</li>
+      <li>逐一檢查每個和絃是否屬於該調</li>
+      <li>若有不符合的，可能是調外和絃或轉調</li>
+    </ol>
+    <div class="tip-box" style="margin-top:1rem">流行音樂常出現調外和絃（borrowed chords），判斷時需靈活，不必強求每個和絃都在調內。</div>
+  </div>
+  <div class="card">
+    <p class="h3">Zombie 和絃分析（Am Key）</p>
+    <table>
+      <tr style="border-bottom:1px solid #e2e0d8">
+        <td style="color:#888780">和絃</td>
+        <td style="font-weight:500">Am</td>
+        <td style="font-weight:500">F</td>
+        <td style="font-weight:500">C</td>
+        <td style="font-weight:500">G</td>
+      </tr>
+      <tr style="border-bottom:1px solid #e2e0d8">
+        <td style="color:#888780">級數（C key）</td>
+        <td><span class="badge badge-purple">VI</span></td>
+        <td><span class="badge badge-teal">IV</span></td>
+        <td><span class="badge badge-teal">I</span></td>
+        <td><span class="badge badge-teal">V</span></td>
+      </tr>
+      <tr>
+        <td style="color:#888780">性質</td>
+        <td>小</td><td>大</td><td>大</td><td>大</td>
+      </tr>
+    </table>
+    <p class="muted" style="margin-top:0.75rem">結論：此進行屬於 C major / A minor 調。VI→IV→I→V 是常見進行。</p>
+  </div>
+  <div class="card">
+    <p class="h3">特殊情況處理</p>
+    <div style="display:grid;gap:8px">
+      <div style="padding:10px;background:#f7f6f2;border-radius:8px;border:1px solid #e2e0d8">
+        <span class="badge badge-amber">調外和絃</span>
+        <span style="font-size:14px">例：C key 中出現 Ab，來自其他調借用，不影響主調判斷</span>
+      </div>
+      <div style="padding:10px;background:#f7f6f2;border-radius:8px;border:1px solid #e2e0d8">
+        <span class="badge badge-coral">轉調</span>
+        <span style="font-size:14px">若後半段持續出現新調和絃，可能已完整轉調</span>
+      </div>
+      <div style="padding:10px;background:#f7f6f2;border-radius:8px;border:1px solid #e2e0d8">
+        <span class="badge badge-purple">和絃外音</span>
+        <span style="font-size:14px">旋律音不在和絃內，屬裝飾音，不影響和絃分析</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 隨堂測驗 -->
+<div id="quiz" class="section">
+  <div class="score-bar">
+    <span>本次得分：</span><span class="score-num" id="scoreDisp">0 / 0</span>
+    <button class="nav-btn" onclick="restartQuiz()" style="margin-left:auto">重新開始</button>
+  </div>
+  <div id="quizBox"></div>
+</div>
+
+</div>
+
+<script>
+const KEYS={
+  'C':['C','D','E','F','G','A','B'],
+  'G':['G','A','B','C','D','E','F#'],
+  'D':['D','E','F#','G','A','B','C#'],
+  'A':['A','B','C#','D','E','F#','G#'],
+  'F':['F','G','A','Bb','C','D','E'],
+  'Bb':['Bb','C','D','Eb','F','G','A'],
+};
+const TYPES=['大','小','小','大','大','小','減'];
+const TYPE_SUFFIXES=['','m','m','','','m','dim'];
+const FILLS=['#E1F5EE','#EEEDFE','#EEEDFE','#E1F5EE','#E1F5EE','#EEEDFE','#FAECE7'];
+const COLORS=['#085041','#3C3489','#3C3489','#085041','#085041','#3C3489','#712B13'];
+const DEG_CLASS=['deg-major','deg-minor','deg-minor','deg-major','deg-major','deg-minor','deg-dim'];
+
+function showTab(t,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById(t).classList.add('active');
+  btn.classList.add('active');
+}
+
+let curKey='C';
+function buildKeyUI(){
+  const kb=document.getElementById('keyBtns');
+  Object.keys(KEYS).forEach(k=>{
+    const b=document.createElement('button');
+    b.className='key-btn'+(k==='C'?' active':'');
+    b.textContent=k+' major';
+    b.onclick=()=>{
+      curKey=k;
+      document.querySelectorAll('.key-btn').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      renderKey();
+    };
+    kb.appendChild(b);
+  });
+  renderKey();
+}
+function renderKey(){
+  const notes=KEYS[curKey];
+  let html=`<p class="h3">${curKey} Major — 各級和絃</p><div class="scale-row">`;
+  notes.forEach((n,i)=>{
+    const cn=n+TYPE_SUFFIXES[i];
+    html+=`<div class="note-chip" style="background:${FILLS[i]};color:${COLORS[i]}">
+      <div style="font-size:15px;font-weight:500">${cn}</div>
+      <div style="font-size:11px;margin-top:2px">${TYPES[i]}</div>
+    </div>`;
+  });
+  html+='</div><div class="formula-row">';
+  ['I','II','III','IV','V','VI','VII'].forEach((d,i)=>{
+    html+=`<div class="degree-box ${DEG_CLASS[i]}">${d}<br><small>${TYPES[i]}</small></div>`;
+  });
+  html+=`</div><p class="muted" style="margin-top:0.5rem">根音音階：${notes.join(' → ')}</p>`;
+  document.getElementById('keyDisplay').innerHTML=html;
+}
+
+const QUESTIONS=[
+  {q:'C major 中，第 II 級和絃是？',opts:['D','Dm','Ddim','C'],ans:1,explain:'C key 二級 = D 小三和絃（3+4 半音）'},
+  {q:'G major 中，第 V 級和絃是？',opts:['D','Dm','Em','Bm'],ans:0,explain:'G key 五級 = D 大三和絃，V 級永遠是大和絃'},
+  {q:'下列哪個和絃是「減三和絃」？',opts:['Am','Cmaj7','Bdim','Em'],ans:2,explain:'減三和絃 = 3+3 半音，標記加 dim'},
+  {q:'大三和絃的半音結構是？',opts:['3+3','4+3','3+4','4+4'],ans:1,explain:'大三和絃 = 根音 + 4 半音 + 3 半音'},
+  {q:'A major 中，第 VI 級和絃是？',opts:['F#m','F#','E','C#m'],ans:0,explain:'A key 六級 = F# 小和絃（F#m）'},
+  {q:'哪個口訣正確描述各級和絃性質？',opts:['一小二大三小','一大二三小四五大六小七減','全部都是大和絃','二四六級大其餘小'],ans:1,explain:'正確口訣：一大 · 二三小 · 四五大 · 六小 · 七減'},
+  {q:'C major 中，第 VII 級和絃是？',opts:['Bm','B','Bdim','Am'],ans:2,explain:'七級永遠是減和絃，C key 七級 = Bdim'},
+  {q:'Zombie 這首歌的主要調性是？',opts:['G major','D minor','C major / A minor','F major'],ans:2,explain:'Am-F-C-G 進行屬於 C major（或同調的 A minor）'},
+];
+let qIdx=0,score=0,answered=false;
+
+function renderQuiz(){
+  const q=QUESTIONS[qIdx];
+  let html=`<div class="q-prompt">Q${qIdx+1} / ${QUESTIONS.length}　${q.q}</div>`;
+  html+='<div class="options">';
+  q.opts.forEach((o,i)=>{
+    html+=`<button class="opt-btn" id="opt${i}" onclick="answer(${i})">${o}</button>`;
+  });
+  html+='</div>';
+  html+=`<div class="result-msg" id="resMsgBox"></div>`;
+  html+=`<div style="display:flex;gap:8px;align-items:center;margin-top:4px">`;
+  if(qIdx>0) html+=`<button class="nav-btn" onclick="prevQ()">← 上一題</button>`;
+  html+=`<button class="nav-btn" id="nextBtn" style="display:none" onclick="nextQ()">下一題 →</button>`;
+  html+=`</div>`;
+  document.getElementById('quizBox').innerHTML=html;
+  answered=false;
+  document.getElementById('scoreDisp').textContent=`${score} / ${QUESTIONS.length}`;
+}
+function answer(i){
+  if(answered) return;
+  answered=true;
+  const q=QUESTIONS[qIdx];
+  document.querySelectorAll('.opt-btn').forEach((b,idx)=>{
+    if(idx===q.ans) b.classList.add('correct');
+    else if(idx===i&&i!==q.ans) b.classList.add('wrong');
+    b.disabled=true;
+  });
+  const msg=document.getElementById('resMsgBox');
+  if(i===q.ans){score++;msg.textContent='✓ 正確！'+q.explain;msg.className='result-msg show ok';}
+  else{msg.textContent='✗ '+q.explain;msg.className='result-msg show no';}
+  document.getElementById('scoreDisp').textContent=`${score} / ${QUESTIONS.length}`;
+  const nb=document.getElementById('nextBtn');
+  if(nb){
+    nb.style.display='inline-block';
+    if(qIdx===QUESTIONS.length-1){nb.textContent='查看結果';nb.onclick=showFinal;}
+  }
+}
+function nextQ(){qIdx++;renderQuiz();}
+function prevQ(){if(qIdx>0){qIdx--;renderQuiz();}}
+function showFinal(){
+  const pct=Math.round(score/QUESTIONS.length*100);
+  let msg='',cls='';
+  if(pct>=80){msg='優秀！理論掌握紮實，繼續保持。';cls='ok';}
+  else if(pct>=60){msg='不錯！再複習順階和弦公式會更好。';cls='ok';}
+  else{msg='加油！建議重讀理論基礎再練習。';cls='no';}
+  document.getElementById('quizBox').innerHTML=`
+    <div class="card" style="text-align:center;padding:2rem">
+      <p style="font-size:40px;font-weight:500;margin-bottom:8px">${pct}%</p>
+      <p style="font-size:14px;color:#888780;margin-bottom:1rem">答對 ${score} / ${QUESTIONS.length} 題</p>
+      <div class="result-msg show ${cls}" style="display:block;margin-bottom:1.25rem;text-align:left">${msg}</div>
+      <button class="nav-btn" onclick="restartQuiz()">重新測驗</button>
+    </div>`;
+}
+function restartQuiz(){qIdx=0;score=0;renderQuiz();}
+
+buildKeyUI();
+renderQuiz();
+</script>
+</body>
+</html>
