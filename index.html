@@ -241,7 +241,7 @@ function buildKeyUI(){
   Object.keys(KEYS).forEach(k=>{
     const b=document.createElement('button');
     b.className='key-btn'+(k==='C'?' active':'');
-    b.textContent=k+' major';
+    b.textContent=k+' key';
     b.onclick=()=>{
       curKey=k;
       document.querySelectorAll('.key-btn').forEach(x=>x.classList.remove('active'));
